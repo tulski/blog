@@ -5,7 +5,6 @@ import "app/highlight";
 import { Navbar } from "./components/nav";
 import Footer from "./components/footer";
 import { baseUrl } from "./sitemap";
-import * as console from "console";
 import { ThemeProvider } from "next-themes";
 
 export const metadata: Metadata = {
@@ -37,12 +36,14 @@ export const metadata: Metadata = {
 };
 
 const firaCode = Fira_Code({
-  subsets: ["cyrillic"],
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-mono",
 });
 
 const roboto = Roboto({
-  weight: ["100", "300", "400", "500", "700", "900"],
-  subsets: ["cyrillic"],
+  weight: ["300", "400", "500", "700"],
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-sans",
 });
 
 export default function RootLayout({
@@ -53,7 +54,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="text-black bg-white dark:text-white dark:bg-black"
+      className={`${roboto.variable} ${firaCode.variable} font-sans text-black bg-white dark:text-white dark:bg-black`}
       suppressHydrationWarning
     >
       <body className="antialiased max-w-2xl mx-4 mt-8 lg:mx-auto">

@@ -1,5 +1,3 @@
-import avatarPic from "../../public/images/avatar.png";
-
 export function AboutMe() {
   return (
     <div>
@@ -8,6 +6,8 @@ export function AboutMe() {
           className="size-16 rounded-full"
           src="/images/avatar.png"
           alt="tulski's avatar"
+          width={64}
+          height={64}
         />
         <div className="font-medium dark:text-white">
           <div className="text-xl">Michał Tułowiecki</div>
